@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">TestMitra</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tests">Tests</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_doubts">Doubts</string>
+    <string name="nav_rank">Rank</string>
+    <string name="nav_admin">Admin</string>
+    <string name="offline_mode_banner">Offline Mode — Showing saved study materials</string>
+    <string name="pro_pass_365_title">365-Day Test Series Pass</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>

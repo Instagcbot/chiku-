@@ -1,0 +1,6 @@
+{
+  "name": "TestMitra",
+  "description": "TestMitra BSEB Class 10th, 11th & 12th exam preparation app with timed online tests, PDF notes, question banks, year-wise PYQs, rank tracking, paid batches, offline mode, photo doubts, and admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

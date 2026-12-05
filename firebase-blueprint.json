@@ -1,0 +1,340 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Admin user UID" },
+        "email": { "type": "string", "description": "Admin email address" },
+        "addedBy": { "type": "string", "description": "UID of admin who added this record" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student or admin profile with subscription and progress metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User full name" },
+        "email": { "type": "string", "description": "User Google email" },
+        "targetExam": { "type": "string", "description": "Target exam or class e.g. Class 10th, Class 11th, Class 12th, SSC CGL" },
+        "batchClass": { "type": "string", "enum": ["10th", "11th", "12th", "ALL"], "description": "Selected class batch" },
+        "purchasedBatches": { "type": "array", "items": { "type": "string" }, "description": "Unlocked paid batches e.g. 10th, 11th, 12th, ALL" },
+        "role": { "type": "string", "enum": ["STUDENT", "ADMIN"], "description": "Account role" },
+        "subscriptionStatus": { "type": "string", "enum": ["FREE", "ACTIVE_365"], "description": "365-day test series pass status" },
+        "subscriptionPlan": { "type": "string", "description": "Plan identifier e.g. FREE, BATCH_10, BATCH_11, BATCH_12, PASS_365_PRO" },
+        "lastPaymentId": { "type": "string", "description": "Latest verified payment document ID" },
+        "subscriptionExpiresAt": { "type": "string", "format": "date-time", "description": "Expiration timestamp for 365-day pass" },
+        "streakDays": { "type": "integer", "description": "Study streak days" },
+        "totalXp": { "type": "integer", "description": "Cumulative XP earned" },
+        "testsTaken": { "type": "integer", "description": "Total completed tests" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "targetExam", "role", "subscriptionStatus", "subscriptionPlan", "streakDays", "totalXp", "testsTaken", "createdAt", "updatedAt"]
+    },
+    "PublicRank": {
+      "title": "PublicRank",
+      "description": "Public non-PII leaderboard entry for student rank tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "targetExam": { "type": "string" },
+        "totalXp": { "type": "integer" },
+        "testsTaken": { "type": "integer" },
+        "avgPercentage": { "type": "number" },
+        "ranked": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "targetExam", "totalXp", "testsTaken", "avgPercentage", "ranked", "updatedAt"]
+    },
+    "OnlineTest": {
+      "title": "OnlineTest",
+      "description": "Admin-created online test with timer, sets, and marking scheme.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "examCategory": { "type": "string" },
+        "batchClass": { "type": "string", "enum": ["10th", "11th", "12th", "ALL"] },
+        "setName": { "type": "string" },
+        "description": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "marksPerQuestion": { "type": "number" },
+        "negativeMarks": { "type": "number" },
+        "passPercentage": { "type": "integer" },
+        "questionCount": { "type": "integer" },
+        "paidOnly": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "examCategory", "setName", "description", "durationMinutes", "marksPerQuestion", "negativeMarks", "passPercentage", "questionCount", "paidOnly", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TestQuestion": {
+      "title": "TestQuestion",
+      "description": "Multiple choice question belonging to an online test.",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "questionText": { "type": "string" },
+        "optionA": { "type": "string" },
+        "optionB": { "type": "string" },
+        "optionC": { "type": "string" },
+        "optionD": { "type": "string" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "subjectTag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "orderIndex", "questionText", "optionA", "optionB", "optionC", "optionD", "correctIndex", "explanation", "subjectTag", "createdAt", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Student test submission record with score and breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userDisplayName": { "type": "string" },
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "percentage": { "type": "number" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "unattemptedCount": { "type": "integer" },
+        "timeSpentSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userDisplayName", "testId", "testTitle", "score", "maxScore", "percentage", "correctCount", "wrongCount", "unattemptedCount", "timeSpentSeconds", "createdAt"]
+    },
+    "TestRanking": {
+      "title": "TestRanking",
+      "description": "Per-test ranking entry for leaderboard.",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string" },
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "percentage": { "type": "number" },
+        "timeSpentSeconds": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "userId", "displayName", "score", "maxScore", "percentage", "timeSpentSeconds", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "PDF notes, question bank, or year-wise PYQ metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["NOTES", "QUESTION_BANK", "PYQ"] },
+        "subject": { "type": "string" },
+        "examName": { "type": "string" },
+        "batchClass": { "type": "string", "enum": ["10th", "11th", "12th", "ALL"] },
+        "year": { "type": "integer" },
+        "description": { "type": "string" },
+        "paidOnly": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "pageCount": { "type": "integer" },
+        "fileSizeBytes": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "subject", "examName", "year", "description", "paidOnly", "published", "pageCount", "fileSizeBytes", "chunkCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MaterialChunk": {
+      "title": "MaterialChunk",
+      "description": "Base64-encoded chunk of a PDF study material.",
+      "type": "object",
+      "properties": {
+        "materialId": { "type": "string" },
+        "chunkIndex": { "type": "integer" },
+        "dataBase64": { "type": "string" }
+      },
+      "required": ["materialId", "chunkIndex", "dataBase64"]
+    },
+    "DoubtTicket": {
+      "title": "DoubtTicket",
+      "description": "Student doubt with uploaded question photo and mentor solved photo.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "subject": { "type": "string" },
+        "questionText": { "type": "string" },
+        "questionImageBase64": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "SOLVED"] },
+        "solutionText": { "type": "string" },
+        "solutionImageBase64": { "type": "string" },
+        "solvedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "subject", "questionText", "status", "createdAt", "updatedAt"]
+    },
+    "PaymentSettings": {
+      "title": "PaymentSettings",
+      "description": "Admin-managed course/test-series pricing and UPI QR scanner configuration.",
+      "type": "object",
+      "properties": {
+        "proPassTitle": { "type": "string" },
+        "proPassPriceInr": { "type": "integer" },
+        "proPassOriginalPriceInr": { "type": "integer" },
+        "mentorPassTitle": { "type": "string" },
+        "mentorPassPriceInr": { "type": "integer" },
+        "mentorPassOriginalPriceInr": { "type": "integer" },
+        "class10Title": { "type": "string" },
+        "class10PriceInr": { "type": "integer" },
+        "class10OriginalPriceInr": { "type": "integer" },
+        "class11Title": { "type": "string" },
+        "class11PriceInr": { "type": "integer" },
+        "class11OriginalPriceInr": { "type": "integer" },
+        "class12Title": { "type": "string" },
+        "class12PriceInr": { "type": "integer" },
+        "class12OriginalPriceInr": { "type": "integer" },
+        "durationDays": { "type": "integer" },
+        "upiId": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "supportMobile": { "type": "string" },
+        "paymentInstructions": { "type": "string" },
+        "scannerImageBase64": { "type": "string" },
+        "active": { "type": "boolean" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "proPassTitle",
+        "proPassPriceInr",
+        "proPassOriginalPriceInr",
+        "mentorPassTitle",
+        "mentorPassPriceInr",
+        "mentorPassOriginalPriceInr",
+        "durationDays",
+        "upiId",
+        "merchantName",
+        "paymentInstructions",
+        "active",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment transaction with UTR and mobile number for course / test series pass.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "utrNumber": { "type": "string" },
+        "planId": { "type": "string" },
+        "planTitle": { "type": "string" },
+        "batchClass": { "type": "string", "enum": ["10th", "11th", "12th", "ALL"] },
+        "amountInr": { "type": "integer" },
+        "durationDays": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "transactionRef": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "PAID", "REJECTED", "REFUNDED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "userName",
+        "mobileNumber",
+        "utrNumber",
+        "planId",
+        "planTitle",
+        "amountInr",
+        "durationDays",
+        "paymentMethod",
+        "transactionRef",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamNotification": {
+      "title": "ExamNotification",
+      "description": "Exam alert, schedule, or new content announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "alertType": { "type": "string", "enum": ["EXAM_DATE", "ADMIT_CARD", "NEW_TEST", "NEW_MATERIAL", "ANNOUNCEMENT"] },
+        "examName": { "type": "string" },
+        "examDateLabel": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "alertType", "examName", "examDateLabel", "active", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/PaymentSettings" },
+      "description": "Admin-managed course pricing, UPI ID, and QR scanner settings."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and 365-day pass state."
+    },
+    "/public_ranks/{userId}": {
+      "schema": { "$ref": "#/entities/PublicRank" },
+      "description": "Public non-PII leaderboard entries."
+    },
+    "/tests/{testId}": {
+      "schema": { "$ref": "#/entities/OnlineTest" },
+      "description": "Online tests with timer and marking configuration."
+    },
+    "/tests/{testId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/TestQuestion" },
+      "description": "MCQ questions for an online test."
+    },
+    "/tests/{testId}/rankings/{userId}": {
+      "schema": { "$ref": "#/entities/TestRanking" },
+      "description": "Per-test ranking leaderboard entries."
+    },
+    "/test_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Student test attempt results."
+    },
+    "/study_materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Notes, Question Banks, and Year-wise PYQs metadata."
+    },
+    "/study_materials/{materialId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MaterialChunk" },
+      "description": "PDF Base64 chunks for study materials."
+    },
+    "/doubts/{doubtId}": {
+      "schema": { "$ref": "#/entities/DoubtTicket" },
+      "description": "Doubt solving tickets with question and solution pictures."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Course / test series payment records with UTR & mobile verification."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/ExamNotification" },
+      "description": "Exam alerts and notifications."
+    }
+  }
+}
